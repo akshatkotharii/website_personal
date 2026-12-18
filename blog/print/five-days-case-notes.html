@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Five days of AI product management: Case notes</title>
+<style>
+@page { size: A5; margin: 13mm; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 38rem; padding: 1rem; color: #202133; background: #fff; font: 12pt/1.48 system-ui, sans-serif; }
+h1, h2 { font: 400 28pt/1.06 Georgia, serif; margin: .25em 0; }
+h2 { font-size: 22pt; }
+h3 { font-size: 10pt; text-transform: uppercase; letter-spacing: .075em; margin: 1.3em 0 .28em; color: #2420a3; }
+p { margin: 0 0 .5em; }
+.case { margin: 0 0 2rem; }
+.case-head { padding: 11pt 13pt; border-left: 3pt solid #2420a3; background: #edeaff; }
+.case:nth-of-type(2) .case-head { background: #fae6e2; }
+.case:nth-of-type(3) .case-head { background: #eaf1d7; }
+.case:nth-of-type(4) .case-head { background: #fce8d1; }
+.case:nth-of-type(5) .case-head { background: #e4ecff; }
+.eyebrow { font-size: 9pt; text-transform: uppercase; letter-spacing: .085em; }
+.question { border-top: 1px solid #b8b6c6; margin-top: 1em; padding-top: .7em; }
+table { width: 100%; border-collapse: collapse; margin: .65em 0; font-size: 10pt; }
+th, td { text-align: left; padding: 3pt 4pt; border-bottom: 1px solid #d1cedc; }
+.note { font-size: 9pt; }
+@media print {
+  body { max-width: none; padding: 0; print-color-adjust: exact; font-size: 11pt; }
+  .case { margin: 0; }
+  .case + .case { break-before: page; }
+  .case-head, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="case">
+<header class="case-head">
+<p class="eyebrow">Akshat Kothari · Plaksha · December 2026</p>
+<h1>Five days of AI product management</h1>
+<p>Case notes from Prof. Anuj Kapoor’s course</p>
+</header>
+<h2>01. Tolan and the companion’s job</h2>
+<h3>The case</h3>
+<p>I initially wondered why someone would use Tolan when they could already talk to an agent. The audience changed my view. Some people wanted somewhere to share feelings and thoughts, and a paywall could feel different if they experienced the character as a friend.</p>
+<h3>The decision</h3>
+<p>Find the job the user hired the product to do. Work out where they get stuck, what else could help and what would count as proof. Then ask how the service can set limits without making the user feel rejected by the character.</p>
+<h3>What I learned</h3>
+<p>More use can mean more value and more inference cost. Before an agent searches in the background, I’d want to know whether the user asked it to and how they can stop it.</p>
+<p class="question"><strong>Question I kept:</strong> What happens to the relationship when the companion starts charging or acting on its own?</p>
+</section>
+<section class="case">
+<header class="case-head"><p class="eyebrow">Case 02 · Learning</p><h2>Khanmigo and the work of learning</h2></header>
+<h3>The case</h3>
+<p>An AI tutor can offer the answer, give a hint or ask the learner to explain how they’re thinking. Those responses leave different amounts of work for the learner to do.</p>
+<h3>The decision</h3>
+<p>Choose what the tutor should do when a learner gets stuck. Check immediate accuracy and whether the learner can solve a similar question independently later. Bloom’s tutoring research gave us a question to investigate. It did not establish that an AI tutor produces the same result.</p>
+<h3>What I learned</h3>
+<p>Access is a product and funding decision. We discussed cross-subsidy as one way to pay for wider access, using Narayana as a comparison. That was a funding idea we discussed, separate from Khanmigo’s business model.</p>
+<p class="question"><strong>Question I kept:</strong> Who pays for the tutor, and what tells us that the learner got better at the task?</p>
+</section>
+<section class="case">
+<header class="case-head"><p class="eyebrow">Case 03 · Inclusion and trust</p><h2>Sarvam, voice and a vulnerable user</h2></header>
+<h3>The case</h3>
+<p>Supporting a named language is only part of the work. Dialect and context can change how people speak it. A historical Sarvam case described an SBI Life assistant deployed to a network of 350,000 agents in 11 languages. That describes potential reach. It gives no measure of active use or accuracy.</p>
+<h3>The decision</h3>
+<p>Test what people can do with the product in their own circumstances. In our astrology app exercise, we asked whether an anxious visitor should get free AI chat, a general video, paid human chat or a brief chat followed by a paywall.</p>
+<h3>What I learned</h3>
+<p>Define the <strong>answer</strong> and what it should avoid, the <strong>authority</strong> it can reasonably claim, the <strong>ownership</strong> the team retains and the <strong>evaluation</strong> that would tell us to launch, revise or stop. Reassurance shouldn’t become a promise about what will happen tomorrow.</p>
+<p class="question"><strong>Question I kept:</strong> If someone returns, how do we tell whether we helped them or simply increased engagement?</p>
+</section>
+<section class="case">
+<header class="case-head"><p class="eyebrow">Case 04 · Forecasting</p><h2>Lincoln Market and the context a model misses</h2></header>
+<h3>The case</h3>
+<p>We worked with three years of weekly demand for drinks. People tried different predictors, including price, temperature, season, competitors’ prices and demand from an earlier period. Those were ideas discussed across the class.</p>
+<h3>The decision</h3>
+<table><thead><tr><th scope="col">New information</th><th scope="col">What to verify</th></tr></thead><tbody>
+<tr><td>A school system bans sports drinks containing sugar at athletic events.</td><td>Which drinks are affected? When does the rule apply?</td></tr>
+<tr><td>The store closes for one day for renovations.</td><td>Which dates and sales does the closure affect?</td></tr>
+</tbody></table>
+<h3>What I learned</h3>
+<p>Check that lagged demand was available at prediction time. For a new event, work out what changed, which products it affects and what evidence would justify an adjustment before changing the forecast.</p>
+<p class="question"><strong>Question I kept:</strong> What does the data miss that the team can verify?</p>
+</section>
+<section class="case">
+<header class="case-head"><p class="eyebrow">Case 05 · Teams and growth</p><h2>Blitz, hiring and T2D3</h2></header>
+<h3>The case</h3>
+<p>We discussed enterprise AI and hiring at Blitz. I didn’t record the specific three-person choice. The question I kept was how to decide what work needs doing, where AI can help and who should take responsibility for the result.</p>
+<h3>The breakdown</h3>
+<p>T2D3 triples annual recurring revenue twice and doubles it three times. Starting from ₹1 crore, the arithmetic looks like this:</p>
+<table><thead><tr><th scope="col">Period</th><th scope="col">Start</th><th scope="col">Y1</th><th scope="col">Y2</th><th scope="col">Y3</th><th scope="col">Y4</th><th scope="col">Y5</th></tr></thead>
+<tbody><tr><th scope="row">₹ crore</th><td>1</td><td>3</td><td>9</td><td>18</td><td>36</td><td>72</td></tr></tbody></table>
+<p class="note">Hypothetical illustration. It does not represent Blitz’s results or an industry average.</p>
+<h3>What I learned</h3>
+<p>Ask what growth costs, whether customers stay and what lasting value they get. A sample chosen for fast growth gives us examples to study. It cannot tell us what every company should expect.</p>
+<p class="question"><strong>Question I kept:</strong> What skills, judgement and ownership will the team still need as the work changes?</p>
+</section>
+</main>
+</body>
+</html>

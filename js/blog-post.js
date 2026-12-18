@@ -27,10 +27,35 @@ let readingProgressHandler = null;
 
 // ── LOAD POST ──
 document.addEventListener('DOMContentLoaded', async () => {
+  const standalone = document.querySelector('[data-standalone-post]');
+  if (standalone) {
+    standalone.hidden = false;
+    setEngagementPending();
+    try {
+      if (!sb) { setEngagementUnavailable(); return; }
+      const { data, error } = await sb.from('posts').select('id')
+        .eq('slug', standalone.dataset.standalonePost).maybeSingle();
+      if (error || !data) { setEngagementUnavailable(); return; }
+      currentPostId = data.id;
+      document.getElementById('likeBtn').disabled = false;
+      document.getElementById('commentSubmit').disabled = false;
+      loadLikes(currentPostId);
+      await loadComments(currentPostId);
+    } catch (error) {
+      console.warn('Notebook engagement could not be loaded:', error);
+      setEngagementUnavailable();
+    }
+    return;
+  }
+
   const params = new URLSearchParams(window.location.search);
   const slug   = params.get('slug');
   const wrap   = document.getElementById('postWrap');
   if (!slug) { showNotFound(wrap); return; }
+  if (slug === 'five-days-ai-product-management') {
+    window.location.replace('five-days-ai-product-management.html' + window.location.hash);
+    return;
+  }
 
   let post = null;
   const staticSlugs = new Set(['why-i-started-this-site', 'five-days-in-singapore', 'aliasearch-research-before-reachout', 'building-a-place-for-clean-energy-research', 'outreach-brain', 'spinsync-shared-laundry', 'smart-energy-nudging']);

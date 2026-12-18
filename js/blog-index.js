@@ -1,6 +1,6 @@
 const PER_PAGE = 10;
 let page = 0, totalCount = 0, activeFilter = 'all';
-const STATIC_POST_SLUGS = ['smart-energy-nudging','outreach-brain','spinsync-shared-laundry','building-a-place-for-clean-energy-research','aliasearch-research-before-reachout','why-i-started-this-site','five-days-in-singapore'];
+const STATIC_POST_SLUGS = ['five-days-ai-product-management','smart-energy-nudging','outreach-brain','spinsync-shared-laundry','building-a-place-for-clean-energy-research','aliasearch-research-before-reachout','why-i-started-this-site','five-days-in-singapore'];
 let staticPostsRequest, databasePostsRequest, loadRequest = 0;
 
 // mobile nav
@@ -59,8 +59,9 @@ async function loadPosts() {
   if (requestId !== loadRequest) return;
 
   // Merge code-published stories with admin posts before paging, so no entries vanish between pages.
+  const staticBySlug = new Map(staticPosts.map(post => [post.slug, post]));
   const knownSlugs = new Set(databasePosts.map(post => post.slug));
-  const combined = [...databasePosts, ...staticPosts.filter(post => !knownSlugs.has(post.slug))];
+  const combined = [...databasePosts.map(post => ({ ...staticBySlug.get(post.slug), ...post })), ...staticPosts.filter(post => !knownSlugs.has(post.slug))];
   const filtered = combined.filter(post => activeFilter === 'all' || (post.category || post.cat) === activeFilter);
   filtered.sort((a, b) => new Date(b.created_at || b.date) - new Date(a.created_at || a.date));
   totalCount = filtered.length;
@@ -76,10 +77,11 @@ async function loadPosts() {
   posts.forEach(p => {
     const d = new Date(p.created_at || p.date);
     const a = document.createElement('a');
-    a.href = `post.html?slug=${encodeURIComponent(p.slug)}`;
+    a.href = p.url || `post.html?slug=${encodeURIComponent(p.slug)}`;
+    const day = p.date_precision === 'month' ? '' : ` ${d.getDate()}`;
     a.className = 'blog-all-row';
     a.innerHTML = `
-      <div class="blog-all-date">${d.toLocaleString('en',{month:'short'})} ${d.getDate()}<br>${d.getFullYear()}</div>
+      <div class="blog-all-date">${d.toLocaleString('en',{month:'short'})}${day}<br>${d.getFullYear()}</div>
       <div><div class="blog-all-title">${escapeText(p.title)}</div><div class="blog-all-excerpt">${escapeText(p.excerpt||'')}</div></div>
       <div class="blog-all-tag">${escapeText(p.category||p.cat||'personal')}</div>`;
     list.appendChild(a);

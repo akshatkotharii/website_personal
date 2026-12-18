@@ -14,7 +14,7 @@ html:has(.field-notebook) { scroll-padding-top: var(--nav-h); }
 .field-notebook [hidden] { display: none !important; }
 .field-notebook :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .field-notebook > nav a[aria-current] { color: var(--accent-dark); }
-.field-notebook main { max-width: 1030px; margin-inline: auto; padding: 0 clamp(20px, 5vw, 54px); }
+.field-notebook main { max-width: 760px; margin-inline: auto; padding: 0 clamp(20px, 5vw, 40px); }
 .field-notebook main a { color: var(--blue); text-underline-offset: .24em; }
 .field-notebook main :is(button,select,input,textarea) { font: inherit; color: inherit; }
 .field-notebook main :is(button,select,summary) { cursor: pointer; }
@@ -176,3 +176,12 @@ th, td { text-align: left; padding: .3em .5em; border-bottom: 1px solid var(--ed
   .field-notebook { font-size: 17px; line-height: 1.75; }
   .field-notebook h2 { font-size: 27px; }
 }
+
+
+.field-hero h1::after { content: ""; display: block; width: 36px; height: 2px; background: var(--accent); margin-top: 1.5rem; }
+.article-intro-panel { padding: clamp(20px, 5vw, 34px); border-radius: var(--radius-md); background: linear-gradient(120deg, #f3f1f7, #eef1f6); }
+.article-intro-panel h2 { max-width: 21ch; margin-top: .55rem; font-size: clamp(29px, 4.7vw, 46px); font-weight: 400; line-height: 1.04; }
+.article-intro-panel .pdf-link { border: 0; border-radius: 0; padding-inline: 0; text-decoration: underline; font-size: 14px; }
+.field-notebook .chapter-heading { padding: .9rem 0; border: 0; border-top: 1px solid var(--gray-200); border-radius: 0; background: transparent; }
+.field-notebook .chapter-heading.with-art { grid-template-columns: minmax(0, 1fr) 68px; }
+.field-notebook .chapter { margin-block: clamp(2.25rem, 6vw, 4rem); }

@@ -1,5 +1,9 @@
 const notebook = document.querySelector('.field-notebook');
 notebook.classList.add('enhanced');
+document.addEventListener('DOMContentLoaded', () => {
+  const widget = document.querySelector('body > .newsletter-widget');
+  if (widget) document.querySelector('#article-newsletter').append(widget);
+});
 
 const chapterSelect = document.querySelector('#chapter-select');
 const chapterLinks = [...document.querySelectorAll('.chapter-links a')];
@@ -41,38 +45,6 @@ document.querySelectorAll('[data-choice]').forEach(panel => {
   selectChoice(0);
   panel.querySelector('.choice-buttons').hidden = false;
 });
-
-document.querySelectorAll('[data-predictor]').forEach((item, index) => {
-  const label = document.createElement('label');
-  const input = document.createElement('input');
-  const title = item.querySelector('strong');
-  const question = item.querySelector('span');
-  input.type = 'checkbox';
-  input.checked = index === 0;
-  label.append(input, title);
-  item.prepend(label);
-  function updateQuestion() { question.hidden = !input.checked; }
-  input.addEventListener('change', updateQuestion);
-  updateQuestion();
-});
-
-const eventCards = [...document.querySelectorAll('#forecast-events details')];
-const marker = document.createElement('p');
-marker.className = 'paper-note';
-marker.setAttribute('role', 'status');
-marker.hidden = true;
-document.querySelector('#demand-chart .chart').after(marker);
-let activeEvent;
-eventCards.forEach(card => card.addEventListener('toggle', () => {
-  if (card.open) {
-    activeEvent = card;
-    eventCards.filter(other => other !== card).forEach(other => { other.open = false; });
-  } else if (activeEvent === card) {
-    activeEvent = null;
-  }
-  marker.hidden = !activeEvent;
-  marker.textContent = activeEvent ? activeEvent.querySelector('summary').textContent : '';
-}));
 
 const growthChart = document.querySelector('#growth-chart');
 const startingArr = growthChart.querySelector('input');
@@ -159,14 +131,99 @@ function enableChartScrubber(figure, formatPoint) {
   selectPoint(0);
 }
 
-const demandChart = document.querySelector('#demand-chart');
-const demandRows = [...demandChart.querySelectorAll('tbody tr')];
-enableChartScrubber(demandChart, index => {
-  const [week, value] = demandRows[index].cells;
-  return 'Week ' + week.textContent + ' · Demand index ' + value.textContent;
-});
 enableChartScrubber(growthChart, index => {
   const [year, value, multiplier] = rows[index].cells;
   const change = index ? ' · ' + multiplier.textContent + ' from previous year' : '';
   return year.textContent + ' · ₹' + value.textContent + ' crore ARR' + change;
 });
+
+
+async function loadLincolnForecast() {
+  const response = await fetch('data/lincoln-forecast.json');
+  if (!response.ok) throw new Error('Forecast data unavailable');
+  const { models, holdoutWeeks, forecastWeek } = await response.json();
+  const explorer = document.querySelector('#lincoln-explorer');
+  const scenario = document.querySelector('#lincoln-scenario');
+  const chooser = explorer.querySelector('#lincoln-model');
+  const weeks = explorer.querySelector('#lincoln-week');
+  const loss = scenario.querySelector('#sports-loss');
+  const chart = explorer.querySelector('#lincoln-chart');
+  const readout = explorer.querySelector('#lincoln-readout');
+  const result = scenario.querySelector('#lincoln-scenario-result');
+  const maximum = Math.ceil(Math.max(...Object.values(models).flatMap(model => model.weeklyMae)) / 20) * 20;
+  const axis = { left: 46, right: 446, top: 15, bottom: 174 };
+  const x = i => axis.left + i * (axis.right - axis.left) / (holdoutWeeks.length - 1);
+  const y = value => axis.bottom - value * (axis.bottom - axis.top) / maximum;
+  const fmt = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+
+  function addShape(tag, attrs, value = '') {
+    const shape = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs).forEach(([key, attr]) => shape.setAttribute(key, attr));
+    shape.textContent = value;
+    chart.append(shape);
+    return shape;
+  }
+  [0, maximum / 2, maximum].forEach(value => {
+    addShape('line', { x1: axis.left, x2: axis.right, y1: y(value), y2: y(value), class: 'model-grid' });
+    addShape('text', { x: axis.left - 8, y: y(value) + 4, 'text-anchor': 'end' }, value);
+  });
+  [0, 9, 19].forEach(index => {
+    addShape('text', { x: x(index), y: 198, 'text-anchor': 'middle' }, holdoutWeeks[index]);
+  });
+  const series = addShape('polyline', {});
+  const guide = addShape('line', { y1: axis.top, y2: axis.bottom, class: 'chart-guide' });
+  const dot = addShape('circle', { r: 6, class: 'is-selected' });
+
+  Object.entries(models).forEach(([key, model]) => chooser.add(new Option(model.label, key)));
+  chooser.value = 'linear';
+
+  function updateWeek() {
+    const model = models[chooser.value];
+    const index = Number(weeks.value) - holdoutWeeks[0];
+    const selectedX = x(index);
+    const value = model.weeklyMae[index];
+    guide.setAttribute('x1', selectedX);
+    guide.setAttribute('x2', selectedX);
+    dot.setAttribute('cx', selectedX);
+    dot.setAttribute('cy', y(value));
+    const summary = 'Week ' + weeks.value + ' · ' + fmt.format(value) + ' units off per drink on average';
+    weeks.setAttribute('aria-valuetext', summary);
+    readout.textContent = summary;
+  }
+
+  function updateScenario() {
+    const model = models[chooser.value];
+    const removed = Math.round(model.sports * Number(loss.value) / 100);
+    loss.setAttribute('aria-valuetext', loss.value + '% assumed loss');
+    result.textContent = loss.value + '% assumed loss · ' +
+      fmt.format(model.forecast - removed) + ' units in Week ' + forecastWeek +
+      ' (' + fmt.format(removed) + ' fewer with ' + model.label.toLowerCase() + ')';
+  }
+
+  function updateModel() {
+    const model = models[chooser.value];
+    series.setAttribute('points', model.weeklyMae.map((error, index) => x(index) + ',' + y(error)).join(' '));
+    document.querySelectorAll('.model-table tbody tr').forEach((row, index) => {
+      row.classList.toggle('selected-model', Object.keys(models)[index] === chooser.value);
+    });
+    updateWeek();
+    updateScenario();
+  }
+
+  chart.addEventListener('click', event => {
+    const inverse = chart.getScreenCTM()?.inverse();
+    if (!inverse) return;
+    const position = new DOMPoint(event.clientX, event.clientY).matrixTransform(inverse);
+    const index = Math.round((position.x - axis.left) / (axis.right - axis.left) * (holdoutWeeks.length - 1));
+    weeks.value = holdoutWeeks[Math.max(0, Math.min(holdoutWeeks.length - 1, index))];
+    updateWeek();
+  });
+  chooser.addEventListener('change', updateModel);
+  weeks.addEventListener('input', updateWeek);
+  loss.addEventListener('input', updateScenario);
+  updateModel();
+  explorer.hidden = false;
+  scenario.hidden = false;
+}
+
+loadLincolnForecast().catch(error => console.warn('The interactive forecast could not be loaded:', error));

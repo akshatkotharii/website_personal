@@ -4,13 +4,15 @@ const PDF_BUCKET = 'portfolio-pdfs';
 // mobile nav
 const toggle = document.getElementById('navToggle');
 const drawer = document.getElementById('navDrawer');
-if (toggle) toggle.addEventListener('click', () => {
-  const o = drawer.classList.toggle('open');
-  toggle.classList.toggle('open', o);
-});
-drawer && drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  drawer.classList.remove('open'); toggle.classList.remove('open');
-}));
+if (toggle && drawer) {
+  function setDrawer(open) {
+    drawer.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
+  drawer.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setDrawer(false)));
+}
 
 // ── BROWSER FINGERPRINT (for likes, no login needed) ──
 function getFingerprint() {

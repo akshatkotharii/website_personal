@@ -73,14 +73,16 @@ th, td { text-align: left; padding: 3pt 4pt; border-bottom: 1px solid #d1cedc; }
 <section class="case">
 <header class="case-head"><p class="eyebrow">Case 04 · Forecasting</p><h2>Lincoln Market and the context a model misses</h2></header>
 <h3>The case</h3>
-<p>We worked with three years of weekly demand for drinks. People tried different predictors, including price, temperature, season, competitors’ prices and demand from an earlier period. Those were ideas discussed across the class.</p>
-<h3>The decision</h3>
-<table><thead><tr><th scope="col">New information</th><th scope="col">What to verify</th></tr></thead><tbody>
-<tr><td>A school system bans sports drinks containing sugar at athletic events.</td><td>Which drinks are affected? When does the rule apply?</td></tr>
-<tr><td>The store closes for one day for renovations.</td><td>Which dates and sales does the closure affect?</td></tr>
+<p>I reran the Lincoln Market exercise using the two course workbooks. I trained on Weeks 1 to 136 and checked the models on Weeks 137 to 156. I then refit through Week 156 and used the prices and weather supplied for Week 158.</p>
+<h3>The breakdown</h3>
+<table><thead><tr><th scope="col">Model</th><th scope="col">Average miss¹</th><th scope="col">Week 158²</th></tr></thead><tbody>
+<tr><td>Product average</td><td>53.02</td><td>12,095</td></tr>
+<tr><td>Price and temperature</td><td>30.93</td><td>11,016</td></tr>
+<tr><td>Price, temperature and last year</td><td>31.32</td><td>11,034</td></tr>
 </tbody></table>
+<p class="note">¹ Units per drink per week on the holdout. ² Forecast units across 15 drinks. The supplement has no actuals for Week 158.</p>
 <h3>What I learned</h3>
-<p>Check that lagged demand was available at prediction time. For a new event, work out what changed, which products it affects and what evidence would justify an adjustment before changing the forecast.</p>
+<p>Price and temperature improved this holdout. Last year’s sales didn’t improve it further. The school ban needs a product-level exposure estimate before we adjust the order. The closure was in Week 157, so any effect in Week 158 needs evidence of carryover.</p>
 <p class="question"><strong>Question I kept:</strong> What does the data miss that the team can verify?</p>
 </section>
 <section class="case">

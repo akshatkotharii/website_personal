@@ -1,9 +1,5 @@
 const notebook = document.querySelector('.field-notebook');
 notebook.classList.add('enhanced');
-document.addEventListener('DOMContentLoaded', () => {
-  const widget = document.querySelector('body > .newsletter-widget');
-  if (widget) document.querySelector('#article-newsletter').append(widget);
-});
 
 const chapterSelect = document.querySelector('#chapter-select');
 const chapterLinks = [...document.querySelectorAll('.chapter-links a')];
@@ -57,7 +53,7 @@ const ticks = [...growthChart.querySelectorAll('svg text')].slice(0, 5);
 function updateGrowth() {
   const start = startingArr.valueAsNumber;
   if (!Number.isFinite(start) || start < 0.1 || start > 100) {
-    arrError.textContent = 'Enter a starting ARR between 0.1 and 100 crore.';
+    arrError.textContent = 'Enter yearly revenue between ₹0.1 crore and ₹100 crore.';
     startingArr.setAttribute('aria-invalid', 'true');
     return;
   }
@@ -134,7 +130,7 @@ function enableChartScrubber(figure, formatPoint) {
 enableChartScrubber(growthChart, index => {
   const [year, value, multiplier] = rows[index].cells;
   const change = index ? ' · ' + multiplier.textContent + ' from previous year' : '';
-  return year.textContent + ' · ₹' + value.textContent + ' crore ARR' + change;
+  return year.textContent + ' · ₹' + value.textContent + ' crore in yearly revenue' + change;
 });
 
 
@@ -194,10 +190,10 @@ async function loadLincolnForecast() {
   function updateScenario() {
     const model = models[chooser.value];
     const removed = Math.round(model.sports * Number(loss.value) / 100);
-    loss.setAttribute('aria-valuetext', loss.value + '% assumed loss');
-    result.textContent = loss.value + '% assumed loss · ' +
+    loss.setAttribute('aria-valuetext', loss.value + '% fewer sports-drink sales');
+    result.textContent = loss.value + '% fewer sports-drink sales · ' +
       fmt.format(model.forecast - removed) + ' units in Week ' + forecastWeek +
-      ' (' + fmt.format(removed) + ' fewer with ' + model.label.toLowerCase() + ')';
+      ' (' + fmt.format(removed) + ' fewer units)';
   }
 
   function updateModel() {

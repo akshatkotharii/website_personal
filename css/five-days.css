@@ -185,3 +185,16 @@ th, td { text-align: left; padding: .3em .5em; border-bottom: 1px solid var(--ed
 .field-notebook .chapter-heading { padding: .9rem 0; border: 0; border-top: 1px solid var(--gray-200); border-radius: 0; background: transparent; }
 .field-notebook .chapter-heading.with-art { grid-template-columns: minmax(0, 1fr) 68px; }
 .field-notebook .chapter { margin-block: clamp(2.25rem, 6vw, 4rem); }
+
+/* Use the standard post hierarchy and keep navigation in the reading flow. */
+.article-meta { display: flex; align-items: center; gap: 10px; font: 11px var(--mono); color: var(--gray-600); }
+.article-meta span { padding: 2px 8px; color: var(--accent); background: var(--accent-soft); border-radius: 4px; }
+.field-notebook .chapter-nav { position: static; }
+.field-notebook .chapter { scroll-margin-top: 14px; }
+.field-notebook .chapter-heading.with-art { display: block; }
+.field-notebook .chapter-heading img { display: none; }
+.field-notebook .chapter-copy { max-width: none; }
+.field-notebook .field-engagement { padding-top: 1.65rem; }
+.field-notebook > .newsletter-widget { display: block; }
+.article-end { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--gray-100); font-size: 14px; }
+.article-end span { font: 11px var(--mono); }
